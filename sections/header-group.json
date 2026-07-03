@@ -1,31 +1,14 @@
 {
+  "type": "header",
   "name": "Header group",
   "sections": {
     "announcement-header": {
       "type": "announcement-bar",
-      "blocks": {
-        "text_1": {
-          "type": "announcement",
-          "settings": {
-            "text": "💖 Sign up for a FREE Shopify Trial... CLICK HERE"
-          }
-        },
-        "text_2": {
-          "type": "announcement",
-          "settings": {
-            "text": "SAVE 10% OFF — use code: WELCOME10"
-          }
-        },
-        "text_3": {
-          "type": "announcement",
-          "settings": {
-            "text": "FREE SHIPPING on orders over $50!"
-          }
-        }
-      },
-      "block_order": ["text_1", "text_2", "text_3"],
       "settings": {
-        "show_announcement": true
+        "show_announcement": true,
+        "text_1": "💖 Sign up for a FREE Shopify Trial... CLICK HERE",
+        "text_2": "SAVE 10% OFF — use code: WELCOME10",
+        "text_3": "FREE SHIPPING on orders over $50!"
       }
     },
     "header": {

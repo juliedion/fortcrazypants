@@ -1,4 +1,5 @@
-{%- assign has_image = section.settings.image != blank -%}
+{%- assign has_image = false -%}
+{%- if section.settings.image != blank -%}{%- assign has_image = true -%}{%- endif -%}
 
 <section class="hero{% if section.settings.height == 'full' %} hero--full{% elsif section.settings.height == 'short' %} hero--short{% endif %}{% unless has_image %} hero--color{% endunless %}"
   style="{% if section.settings.bg_color != blank and has_image == false %}background:{{ section.settings.bg_color }};{% endif %}">

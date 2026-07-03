@@ -1,35 +1,11 @@
 {
+  "type": "footer",
   "name": "Footer group",
   "sections": {
     "footer": {
       "type": "footer",
-      "blocks": {
-        "shop_links": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Shop",
-            "menu": "main-menu"
-          }
-        },
-        "customer_links": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Customer Service",
-            "menu": "footer"
-          }
-        },
-        "contact_info": {
-          "type": "text",
-          "settings": {
-            "heading": "Contact Info",
-            "content": "<p>Email: hello@fortcrazypants.com<br>Mon–Fri, 9am–5pm EST</p>"
-          }
-        }
-      },
-      "block_order": ["shop_links", "customer_links", "contact_info"],
       "settings": {
-        "tagline": "Joyful finds for every day. Shop unique gifts, home goods, and more.",
-        "show_policy_links": true
+        "tagline": "Joyful finds for every day. Shop unique gifts, home goods, and more."
       }
     }
   },
