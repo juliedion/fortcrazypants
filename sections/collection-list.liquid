@@ -1,0 +1,102 @@
+<section class="section">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <div class="section__header">
+        <h2 class="section__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="section__subtitle">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="collection-grid">
+      {%- for block in section.blocks -%}
+        {%- assign col = block.settings.collection -%}
+        <a
+          href="{{ col.url | default: '#' }}"
+          class="collection-card"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            <img
+              class="collection-card__image"
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.image.alt | default: block.settings.title }}"
+              loading="lazy"
+              width="600"
+            >
+          {%- elsif col != blank and col.featured_image != blank -%}
+            <img
+              class="collection-card__image"
+              src="{{ col.featured_image | image_url: width: 600 }}"
+              alt="{{ col.title }}"
+              loading="lazy"
+              width="600"
+            >
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'collection-card__image placeholder-svg' }}
+          {%- endif -%}
+          <div class="collection-card__content">
+            <h3 class="collection-card__title">
+              {{ block.settings.title | default: col.title | default: 'Collection' }}
+            </h3>
+            <span class="button button--outline-white button--sm">Shop Now</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Shop by Collection",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Override title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Override image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+<header class="site-header" role="banner">
+  <div class="page-width header__inner">
+    <a href="{{ routes.root_url }}" class="header__logo header__logo--image" aria-label="{{ shop.name }} home">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 360 }}" alt="{{ shop.name }}" width="240" height="101">
+      {%- else -%}
+        <img src="{{ 'fcp-horizontal-2.png' | asset_url }}" alt="Fort Crazypants" width="240" height="101">
+      {%- endif -%}
+    </a>
+
+    <nav class="header__nav" aria-label="Main navigation">
+      <a class="header__nav-link is-active" href="{{ routes.root_url }}">Home</a>
+      <a class="header__nav-link" href="{{ routes.all_products_collection_url }}">Shop All</a>
+      <a class="header__nav-link" href="/collections/home-hacks">Home Hacks</a>
+      <a class="header__nav-link" href="/collections/kitchen-wins">Kitchen Wins</a>
+      <a class="header__nav-link" href="/collections/car-upgrades">Car Upgrades</a>
+      <a class="header__nav-link" href="/collections/pet-picks">Pet Picks</a>
+      <a class="header__nav-link" href="/collections/outdoor-fun">Outdoor Fun</a>
+      <a class="header__nav-link" href="/collections/gift-worthy-finds">Gift-Worthy Finds</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__icon-link" href="{{ routes.search_url }}" aria-label="Search">⌕</a>
+      <a class="header__icon-link" href="/account" aria-label="Account">♡</a>
+      <button class="header__cart-btn" data-open-cart aria-label="Open cart">🛍️<span class="header__cart-count" aria-live="polite" aria-label="Cart item count"></span></button>
+      <button class="header__hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="mobile-nav__close" aria-label="Close menu">✕</button>
+  <a class="mobile-nav__link" href="{{ routes.root_url }}">Home</a>
+  <a class="mobile-nav__link" href="{{ routes.all_products_collection_url }}">Shop All</a>
+  <a class="mobile-nav__link" href="/collections/home-hacks">Home Hacks</a>
+  <a class="mobile-nav__link" href="/collections/kitchen-wins">Kitchen Wins</a>
+  <a class="mobile-nav__link" href="/collections/car-upgrades">Car Upgrades</a>
+  <a class="mobile-nav__link" href="/collections/pet-picks">Pet Picks</a>
+  <a class="mobile-nav__link" href="/collections/outdoor-fun">Outdoor Fun</a>
+  <a class="mobile-nav__link" href="/collections/gift-worthy-finds">Gift-Worthy Finds</a>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" }
+  ],
+  "presets": [{ "name": "Header" }]
+}
+{% endschema %}

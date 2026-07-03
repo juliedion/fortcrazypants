@@ -1,0 +1,36 @@
+{
+  "general": {
+    "search": { "placeholder": "Search the fort...", "submit": "Search" },
+    "pagination": { "previous": "← Previous", "next": "Next →" }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "refresh_page": "Page refreshed",
+    "link_messages": { "new_window": "Opens in a new window" }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": { "label": "Quantity", "increase": "Increase quantity", "decrease": "Decrease quantity" }
+    }
+  },
+  "cart": {
+    "title": "Your Fort Haul",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue Shopping"
+  },
+  "collections": {
+    "sorting": {
+      "title": "Sort by",
+      "manual": "Featured",
+      "best_selling": "Best Selling",
+      "price_ascending": "Price: Low to High",
+      "price_descending": "Price: High to Low",
+      "created_descending": "Newest"
+    }
+  }
+}

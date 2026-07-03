@@ -1,0 +1,80 @@
+{%- assign collection = section.settings.collection -%}
+{%- assign product_limit = section.settings.products_to_show -%}
+
+<section class="featured-collection section">
+  <div class="featured-collection__header container">
+    <h2 class="featured-collection__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.view_all_label != blank and collection != blank -%}
+      <a href="{{ collection.url }}" class="button button--secondary button--sm">
+        {{ section.settings.view_all_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="container">
+    {%- if collection != blank and collection.products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in collection.products limit: product_limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="product-grid">
+        {%- for i in (1..product_limit) -%}
+          <div class="product-card">
+            <div class="product-card__image-wrapper">
+              {%- assign placeholder_index = i | modulo: 6 | plus: 1 -%}
+              {{ 'product-' | append: placeholder_index | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__title">Sample Product {{ i }}</p>
+              <p class="product-card__price">$29.99</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Best Sellers",
+      "label": "Heading"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "default": "View All",
+      "label": "View all button label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection",
+      "settings": {
+        "title": "Best Sellers"
+      }
+    }
+  ]
+}
+{% endschema %}

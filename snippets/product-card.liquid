@@ -1,0 +1,34 @@
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__image">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 400 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        width="400" height="400"
+        loading="lazy">
+    {%- else -%}
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#f76c9e,#9b6fe0);display:flex;align-items:center;justify-content:center;font-size:3rem;">🛍️</div>
+    {%- endif -%}
+    {%- if on_sale -%}
+      <span class="product-card__badge">Sale</span>
+    {%- endif -%}
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__title">{{ product.title }}</p>
+  </div>
+  <div class="product-card__footer">
+    <div>
+      <span class="product-card__price">{{ product.price | money }}</span>
+      {%- if on_sale -%}
+        <span class="product-card__compare">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+    <button class="product-card__add" aria-label="Add {{ product.title | escape }} to cart">+</button>
+  </div>
+</a>

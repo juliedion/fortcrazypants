@@ -1,0 +1,38 @@
+<section class="hero hero--fort">
+  <div class="hero__scene" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1800 }}" alt="" width="1800" height="650" loading="eager">
+    {%- else -%}
+      <img src="{{ 'fort-hero-bg.png' | asset_url }}" alt="" width="1800" height="650" loading="eager">
+    {%- endif -%}
+    <span class="hero__blink-eye" aria-hidden="true"></span>
+  </div>
+  <div class="page-width hero__overlay-wrap">
+    <div class="hero__copy-card">
+      <p class="hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="hero__title">{{ section.settings.title | replace: '[pink]', '<span class="text-pink">' | replace: '[/pink]', '</span>' | replace: '[teal]', '<span class="text-teal">' | replace: '[/teal]', '</span>' }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+      <div class="hero__actions">
+        {% if section.settings.btn1_label != blank %}<a href="{{ section.settings.btn1_url }}" class="btn btn--primary">{{ section.settings.btn1_label }}</a>{% endif %}
+        {% if section.settings.btn2_label != blank %}<a href="{{ section.settings.btn2_url }}" class="btn btn--outline hero__outline">{{ section.settings.btn2_label }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow text", "default": "Cute stuff inside" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Crazy Cool [pink]Finds[/pink] You’ll Actually [teal]Use[/teal]" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Clever gadgets, home hacks, family favorites, and gifts that make everyday life easier — and a lot more fun." },
+    { "type": "text", "id": "btn1_label", "label": "Button 1 label", "default": "Shop Best Sellers →" },
+    { "type": "url", "id": "btn1_url", "label": "Button 1 URL" },
+    { "type": "text", "id": "btn2_label", "label": "Button 2 label", "default": "New Arrivals" },
+    { "type": "url", "id": "btn2_url", "label": "Button 2 URL" },
+    { "type": "image_picker", "id": "image", "label": "Optional hero image override" }
+  ],
+  "presets": [{ "name": "Hero Banner" }]
+}
+{% endschema %}

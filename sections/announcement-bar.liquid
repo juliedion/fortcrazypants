@@ -1,0 +1,22 @@
+{% if section.settings.show_announcement %}
+<div class="announcement-bar" role="status">
+  <div class="announcement-bar__inner">
+    <span>⭐ {{ section.settings.text_1 }}</span>
+    <span>⚡ {{ section.settings.text_2 }}</span>
+    <span>💙 {{ section.settings.text_3 }}</span>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "text_1", "label": "Message 1", "default": "Handpicked fun & useful finds" },
+    { "type": "text", "id": "text_2", "label": "Message 2", "default": "Fast shipping on qualifying orders" },
+    { "type": "text", "id": "text_3", "label": "Message 3", "default": "New finds added weekly" }
+  ],
+  "presets": [{ "name": "Announcement Bar" }]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{%- if section.settings.collection != blank -%}
+  {%- assign featured_collection = collections[section.settings.collection] -%}
+{%- endif -%}
+
+<section class="featured-products section-padding">
+  <div class="page-width">
+    <div class="section-heading">
+      <p class="section-heading__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section-heading__title">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="section-heading__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    <div class="products-grid">
+      {%- if featured_collection != blank -%}
+        {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for product in collections.all.products limit: section.settings.products_to_show -%}
+          {%- render 'product-card', product: product -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {% if section.settings.show_view_all %}
+      <div class="text-center" style="margin-top:40px;">
+        <a href="{{ featured_collection.url | default: routes.all_products_collection_url }}" class="btn btn--dark">
+          View All {{ section.settings.title }} →
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Hot Right Now" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Fort Favourites" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 12, "step": 1, "label": "Products to show", "default": 8 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View All' button", "default": true }
+  ],
+  "presets": [{ "name": "Featured Products" }]
+}
+{% endschema %}

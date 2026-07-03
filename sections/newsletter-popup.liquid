@@ -1,0 +1,107 @@
+<div style="text-align:center;">
+  {%- if section.settings.image != blank -%}
+    <img
+      src="{{ section.settings.image | image_url: width: 480 }}"
+      alt=""
+      style="width:100%;margin-bottom:1.5rem;display:block;"
+      loading="lazy"
+    >
+  {%- endif -%}
+
+  <p style="font-family:var(--font-body);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent-orange);margin-bottom:0.5rem;">
+    {{ section.settings.eyebrow }}
+  </p>
+  <h2 style="font-family:var(--font-heading);font-size:1.75rem;font-weight:600;margin-bottom:0.75rem;">
+    {{ section.settings.title }}
+  </h2>
+  <p style="font-family:var(--font-body);font-size:0.9375rem;color:var(--color-text-light);margin-bottom:1.75rem;">
+    {{ section.settings.subtitle }}
+  </p>
+
+  {%- form 'customer', id: 'newsletter-popup-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form" style="flex-direction:column;gap:0.75rem;">
+      {%- if section.settings.show_name -%}
+        <input type="text" name="contact[first_name]" placeholder="Your name" autocomplete="given-name">
+      {%- endif -%}
+      <input
+        type="email"
+        name="contact[email]"
+        placeholder="{{ section.settings.placeholder }}"
+        required
+        autocomplete="email"
+        style="border-right:1px solid rgba(42,42,42,0.35);"
+      >
+      <button type="submit" class="button button--primary button--full">
+        {{ section.settings.button_label }}
+      </button>
+    </div>
+    {%- if form.posted_successfully? -%}
+      <p style="color:var(--color-accent-teal);margin-top:1rem;font-family:var(--font-body);font-weight:600;">
+        🎉 You're in! Check your inbox.
+      </p>
+    {%- endif -%}
+  {%- endform -%}
+
+  <button
+    class="newsletter-modal__close"
+    style="position:static;display:block;width:auto;height:auto;margin:1rem auto 0;font-family:var(--font-body);font-size:0.8125rem;color:var(--color-text-light);text-decoration:underline;background:none;border:none;cursor:pointer;"
+  >
+    {{ section.settings.dismiss_label }}
+  </button>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter popup",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Top image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Special Offer",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Smell the Good Stuff First.",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Enjoy 10% off your first purchase. Be the first to know about restocks, launches, and special offers.",
+      "label": "Subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_name",
+      "default": true,
+      "label": "Show name field"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "default": "Email address",
+      "label": "Email placeholder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Subscribe",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "dismiss_label",
+      "default": "No thanks, I'll pay full price.",
+      "label": "Dismiss link text"
+    }
+  ]
+}
+{% endschema %}

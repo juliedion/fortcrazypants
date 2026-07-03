@@ -1,0 +1,57 @@
+<div class="cart-page">
+  <div class="page-width">
+    <h1 class="cart-page__title">Your Fort Haul 🛒</h1>
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page__inner">
+        <div class="cart-page__items">
+          {%- for item in cart.items -%}
+            <div class="cart-line">
+              <img class="cart-line__img" src="{{ item.image | image_url: width: 180 }}" alt="{{ item.title | escape }}" width="90" height="90" loading="lazy">
+              <div>
+                <p style="font-weight:800;">{{ item.product.title }}</p>
+                {% unless item.variant.title == 'Default Title' %}<p style="color:var(--fc-muted);font-size:.875rem;">{{ item.variant.title }}</p>{% endunless %}
+                <p style="margin-top:8px;font-weight:900;">{{ item.final_line_price | money }}</p>
+                <form action="{{ routes.cart_change_url }}" method="post" style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+                  <input type="hidden" name="line" value="{{ forloop.index }}">
+                  <div class="cart-item__qty">
+                    <button type="submit" name="quantity" value="{{ item.quantity | minus: 1 }}" class="qty-btn">−</button>
+                    <span>{{ item.quantity }}</span>
+                    <button type="submit" name="quantity" value="{{ item.quantity | plus: 1 }}" class="qty-btn">+</button>
+                  </div>
+                  <button type="submit" name="quantity" value="0" style="color:var(--fc-muted);font-size:.8rem;text-decoration:underline;background:none;border:none;cursor:pointer;">Remove</button>
+                </form>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-summary">
+          <p class="cart-summary__title">Order Summary</p>
+          <div class="cart-summary__line">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="cart-summary__line">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="cart-summary__total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <a href="/checkout" class="btn btn--primary btn--full">Checkout →</a>
+          <a href="{{ routes.all_products_collection_url }}" class="cart-drawer__view-cart">Continue Shopping</a>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="not-found" style="min-height:40vh;">
+        <div>
+          <div class="not-found__emoji">🏕️</div>
+          <h2 class="not-found__title">Your cart is empty!</h2>
+          <p class="not-found__desc">The fort needs stocking. Let's fix that.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">Explore the Fort</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

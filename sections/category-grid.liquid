@@ -1,0 +1,41 @@
+{%- liquid
+  assign categories = "Home Hacks,Kitchen Wins,Car Upgrades,Pet Picks,Outdoor Fun,Gift-Worthy Finds" | split: ","
+  assign handles = "home-hacks,kitchen-wins,car-upgrades,pet-picks,outdoor-fun,gift-worthy-finds" | split: ","
+  assign emojis = "🏠,🍳,🚗,🐾,🌳,🎁" | split: ","
+-%}
+
+<section class="category-grid">
+  <div class="page-width">
+    <div class="section-heading">
+      <p class="section-heading__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section-heading__title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="category-grid__grid">
+      {%- for i in (1..6) -%}
+        {%- assign idx = forloop.index0 -%}
+        {%- assign cat_name = categories[idx] -%}
+        {%- assign cat_handle = handles[idx] -%}
+        {%- assign cat_emoji = emojis[idx] -%}
+
+        <a href="/collections/{{ cat_handle }}" class="category-card category-card--{{ forloop.index }}">
+          <span class="category-card__emoji">{{ cat_emoji }}</span>
+          <p class="category-card__eyebrow">Category {{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+          <h3 class="category-card__title">{{ cat_name }}</h3>
+          <span class="category-card__btn">Shop Now →</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category Grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose Your Chaos" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Choose Your Chaos" }
+  ],
+  "presets": [{ "name": "Category Grid" }]
+}
+{% endschema %}

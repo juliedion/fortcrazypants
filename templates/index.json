@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Cute stuff inside",
+        "title": "Crazy Cool [pink]Finds[/pink] You\u2019ll Actually [teal]Use[/teal]",
+        "subtitle": "Clever gadgets, home hacks, family favorites, and gifts that make everyday life easier \u2014 and a lot more fun.",
+        "btn1_label": "Shop Best Sellers \u2192",
+        "btn1_url": "/collections/all",
+        "btn2_label": "New Arrivals",
+        "btn2_url": "/collections/all"
+      }
+    },
+    "value-bar": {
+      "type": "value-bar",
+      "settings": {
+        "value1_title": "Handpicked Finds",
+        "value1_desc": "Useful, fun products chosen with care.",
+        "value2_title": "Problem Solvers",
+        "value2_desc": "Small upgrades for everyday life.",
+        "value3_title": "Secure Checkout",
+        "value3_desc": "Safe checkout powered by Shopify.",
+        "value4_title": "Fun Meets Function",
+        "value4_desc": "Products that make life easier and more fun."
+      }
+    },
+    "category-grid": {
+      "type": "category-grid",
+      "settings": {
+        "eyebrow": "Shop by Category",
+        "title": "Choose Your Chaos"
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "Hot Right Now",
+        "title": "Featured Finds",
+        "products_to_show": 8,
+        "show_view_all": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Get First Dibs on Crazy Finds",
+        "subtitle": "New finds, fun deals, and useful little discoveries \u2014 straight to your inbox.",
+        "placeholder": "your@email.com",
+        "button_label": "Join the Fort"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "category-grid",
+    "featured-products",
+    "value-bar",
+    "newsletter"
+  ]
+}
