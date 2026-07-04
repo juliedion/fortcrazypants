@@ -816,7 +816,7 @@ h1, h2, h3, h4, h5, h6,
 .header__nav-link { font-size: .9rem; text-transform: uppercase; }
 
 .hero.hero--fort {
-  min-height: 560px;
+  min-height: 660px;
   padding: 0;
   background:
     radial-gradient(circle at 88% 18%, rgba(255,31,122,.07), transparent 25%),
@@ -846,16 +846,16 @@ h1, h2, h3, h4, h5, h6,
     rgba(255,247,238,0) 74%);
 }
 .hero__scene img {
-  width: min(73vw, 1110px);
+  width: min(85vw, 1320px);
   height: auto;
-  max-height: 520px;
+  max-height: 640px;
   object-fit: contain;
   object-position: right bottom;
-  margin-right: clamp(-64px, -3vw, -18px);
+  margin-right: clamp(-120px, -6vw, -40px);
   margin-bottom: -2px;
 }
 .hero__overlay-wrap {
-  min-height: 560px;
+  min-height: 660px;
   align-items: center;
   position: relative;
   z-index: 3;
