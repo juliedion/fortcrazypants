@@ -1,49 +1,16 @@
-# Fort Crazypants Storefront V1
+# Fort Crazypants
 
-Customer-facing affiliate discovery storefront for Fort Crazypants.
+Online store for fortcrazypants.com: a single self-contained page (`index.html`) with categories, product grid, left-side filter menu, product quick view and cart.
 
-## V1 includes
-- Editorial/discovery homepage rather than a traditional ecommerce catalog
-- Trending Finds
-- category chips
-- Road Trip Rescues feature
-- Why Didn't I Think of That?
-- Under $25 feature
-- The Crazy List editorial section
-- newsletter block
-- affiliate-ready individual Find pages
-- FTC-style affiliate disclosure
-- mobile responsive layout
-- demo product data in `lib/finds.ts`
+## Deploying
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
+Every push to `main` runs `.github/workflows/deploy-bluehost.yml`, which uploads the site to Bluehost over FTPS. It needs these repository secrets (Settings > Secrets and variables > Actions):
 
-## Deploy
-Create a new GitHub repo (recommended name: `fcp-storefront`) and upload the **contents** of this folder to the repo root. Import that repo into Vercel.
+- `FTP_SERVER`: e.g. `ftp.fortcrazypants.com`
+- `FTP_USERNAME`
+- `FTP_PASSWORD`
+- `FTP_SERVER_DIR` (optional): defaults to `./public_html/`
 
-## Connecting to the Find Engine / Shopify
-V1 uses local demo data so the storefront can be designed and deployed independently.
+Until `FTP_SERVER` is set, the workflow skips the upload.
 
-The intended V2 data flow is:
-
-`Find Engine → Shopify affiliate product + metafields → Storefront API → Fort Crazypants storefront`
-
-Recommended product metafields:
-- `custom.is_affiliate`
-- `custom.affiliate_url`
-- `custom.affiliate_network`
-- `custom.merchant`
-- `custom.fcp_verdict`
-- `custom.quick_take`
-- `custom.why_we_picked_it`
-- `custom.badge`
-- `custom.cta_text`
-
-Use Shopify's Storefront API for public product reads rather than exposing Admin API credentials to the browser.
-
-## Before launch
-Replace all demo `affiliateUrl: "#"` values with real data from Shopify/API.
+The previous Shopify theme and Next.js files are in this repo's history before the "Replace site" commit.

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fort Crazypants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday retail: a full storefront, navigation to footer
+   IDEA a backyard home-and-outdoor department store, dressed like the reference shop: charcoal bands, teal, lime Shop All
+   PICTURE a dusk scene of a timber backyard fort with festoon lights, lounger and umbrella; drawn product tiles below
+   COLOUR charcoal #222831 / slate #393E46 bands, teal #00ADB5 accent, light #EEEEEE, lime #D2DE32 for Shop All
+   TYPE Playfair Display uppercase headings + Source Sans body (as on the reference site)
+   LAYOUT top bar, header, nav, full-bleed hero with title in the sky; quicklink tiles; product grid; about; contact; footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1f26);--ink:light-dark(#2a2f36,#eeeeee);--soft:light-dark(#f4f5f6,#262b33);--line:light-dark(#dddddd,#3a414b);--muted:light-dark(#5d6670,#aab2bb);--c1:#222831;--c2:#393E46;--teal:#00ADB5;--tealdk:#00797f;--lt:#EEEEEE;--lime:#D2DE32;--sale:light-dark(#c0392b,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3','Source Sans Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.logo{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:1px;line-height:1.15;text-transform:uppercase;margin:0}
+a{color:inherit;text-decoration:none;transition:color .3s}
+a:hover{color:var(--teal)}
+button,input,select{font:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:0;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;font-weight:600;font-size:15px}
+.btn:hover{background:var(--tealdk);border-color:var(--tealdk);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.top{background:var(--c1);color:var(--lt);font-size:14px;padding:6px max(5vw,16px)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top nav{display:flex;gap:18px}
+.head{background:var(--c2);color:#fff;padding:14px max(5vw,16px)}
+.head .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:clamp(22px,3vw,30px);color:#fff;white-space:nowrap}
+.logo svg{width:40px;height:40px;flex:none}
+.search{flex:1;display:flex;min-width:220px;max-width:520px;margin-left:auto}
+.search input{flex:1;height:44px;padding:0 14px;border:1px solid #555c66;border-right:0;background:#fff;color:#222;font-size:16px;border-radius:0}
+.search button{width:48px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.cartbtn{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:none;border:1px solid var(--lt);color:#fff;cursor:pointer;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
+.cartbtn b{background:var(--teal);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.nav{background:var(--c2);border-top:1px solid #4a5059;padding:0 max(5vw,16px);position:sticky;top:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;gap:4px}
+.shopall{background:var(--lime);color:#222831;height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.5px;flex:none;border:0;cursor:pointer}
+.shopall:hover{color:#222831;filter:brightness(1.05)}
+.cats{display:flex;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;color:#fff;padding:0 12px;height:52px;display:flex;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;border-bottom:3px solid transparent}
+.cats a.on{border-bottom-color:var(--teal);color:var(--teal)}
+.cats a.hot{color:var(--lime)}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:var(--c1);color:var(--lt);padding:22px max(5vw,16px);border-top:3px solid var(--teal);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.mega.open{display:block}
+.mega .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 28px}
+.mega h4{color:var(--teal);font-size:15px;margin-bottom:6px}
+.mega h4 a:hover{color:#fff}
+.mega p{margin:0;font-size:14px;line-height:1.7;color:#c9ced4}
+.hero{position:relative;background:var(--c1);color:var(--lt);overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(340px,46vw,540px)}
+.hero .txt{position:absolute;left:max(5vw,16px);top:clamp(24px,5vw,64px);max-width:min(560px,90vw)}
+.hero h1{font-size:clamp(30px,4.6vw,52px);color:var(--lt);text-wrap:balance;line-height:1.08}
+.hero p{font-size:17px;margin:14px 0 22px;max-width:46ch;color:#d5dade}
+.sechead{text-align:center;margin-bottom:28px}
+.sechead h3{color:var(--teal);font-size:clamp(24px,3vw,32px)}
+.sechead p{margin:8px auto 0;color:var(--muted);max-width:60ch}
+.dark{background:var(--c2);color:var(--lt)}
+.dark .sechead p{color:#c9ced4}
+.ql{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.qlk{display:block;border:4px solid var(--lt);background:#2e333b;transition:border-color .3s}
+.qlk:hover{border-color:var(--teal)}
+.qlk .art{aspect-ratio:4/3;background:#e8eaec;display:grid;place-items:center}
+.qlk .art svg{width:78%;height:auto}
+.qlk h3{background:var(--teal);color:#fff;font-size:18px;padding:10px 12px;text-align:center}
+.qlk h4{background:var(--lt);color:#222;font-family:'Source Sans 3',sans-serif;font-size:14px;letter-spacing:.5px;padding:8px;text-align:center}
+.qlk:hover h4{color:var(--tealdk)}
+.wave{display:block;width:100%;height:40px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg);transition:border-color .3s}
+.card:hover{border-color:var(--teal)}
+.card .pic{position:relative;aspect-ratio:6/5;background:var(--soft);display:grid;place-items:center;cursor:pointer;border:0;padding:0;width:100%}
+.card .pic svg{width:82%;height:auto}
+.tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;color:#fff;background:var(--sale)}
+.tag.new{background:var(--teal)}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .sub{font-size:13px;color:var(--muted)}
+.card .name{font-size:16px;line-height:1.3;font-weight:600;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.card .name:hover{color:var(--teal)}
+.price{display:flex;align-items:baseline;gap:8px;white-space:nowrap;margin-top:auto;padding-top:6px}
+.price b{font-size:19px}
+.price s{color:var(--muted);font-size:14px}
+.price .off{color:var(--sale);font-size:13px;font-weight:700}
+.card .btn{width:100%;margin-top:6px}
+.about{background:var(--c1);color:var(--lt)}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.about h2{font-size:clamp(28px,3.4vw,40px);color:var(--lt)}
+.about p{color:#d5dade;max-width:62ch}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.perk{border:1px solid #4a5059;padding:16px;background:#2a3038}
+.perk h4{color:var(--teal);font-size:16px;margin-bottom:4px}
+.perk p{margin:0;font-size:15px}
+.xmas{background:var(--teal);color:#fff}
+.xmas .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.xmas h2{font-size:clamp(24px,3vw,34px)}
+.xmas p{margin:6px 0 0}
+.xmas .btn{background:var(--c1);border-color:var(--c1)}
+.touch{background:linear-gradient(rgba(34,40,49,.82),rgba(34,40,49,.82)),repeating-linear-gradient(135deg,#393E46 0 14px,#30353d 14px 28px);color:#fff;text-align:center}
+.touch h3{font-size:clamp(26px,3vw,34px)}
+.touch h4{font-family:'Source Sans 3',sans-serif;font-size:17px;letter-spacing:.3px;text-transform:none;margin:10px 0 20px;color:#d5dade}
+.contact{display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:#d5dade}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--teal)}
+.listhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.listhead h1{font-size:clamp(28px,3.6vw,42px)}
+.listhead select{height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;border-radius:0}
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:72px;border:1px solid var(--line)}
+.side h4{background:var(--c2);color:#fff;font-size:15px;padding:12px 14px}
+.side ul{list-style:none;margin:0;padding:6px 0 10px}
+.side li button,.side li a{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:40px;align-items:center;padding:6px 14px;background:none;border:0;border-left:3px solid transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
+.side li button:hover,.side li a:hover{color:var(--teal);background:var(--soft)}
+.side li .on{border-left-color:var(--teal);color:var(--teal);font-weight:700;background:var(--soft)}
+.side small{color:var(--muted);font-size:13px}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line)}
+footer .f1{background:var(--c1);border-top:5px solid var(--teal);color:#d5dade}
+footer .f1 .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:var(--teal);font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;line-height:2}
+footer .f2{background:var(--c1);border-top:1px solid #39404a;color:#aab2bb;font-size:14px;padding:16px max(5vw,16px)}
+footer .f2 .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .f2 a{color:var(--teal)}
+.fsearch{display:flex;margin-top:8px}
+.fsearch input{flex:1;height:44px;padding:0 12px;border:0;font-size:16px;border-radius:0;background:#fff;color:#222}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);color:var(--ink);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{background:var(--c2);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.dhead h3{font-size:20px}
+.x{background:none;border:0;color:inherit;font-size:28px;width:44px;height:44px;cursor:pointer;line-height:1}
+.lines{flex:1;overflow-y:auto;padding:8px 18px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .th{background:var(--soft);aspect-ratio:1;display:grid;place-items:center}
+.line .th svg{width:90%}
+.line .nm{font-size:15px;line-height:1.3;font-weight:600}
+.qty{display:inline-flex;border:1px solid var(--line);margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;font-size:18px}
+.qty span{width:36px;display:grid;place-items:center;font-size:15px}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;margin-left:10px}
+.line .lp{font-weight:700;white-space:nowrap;text-align:right}
+.dfoot{border-top:1px solid var(--line);padding:16px 18px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;white-space:nowrap}
+.row.tot{font-size:19px;font-weight:700}
+.note{font-size:14px;color:var(--muted);margin:0}
+.ok{background:color-mix(in srgb,var(--teal) 14%,var(--bg));border:1px solid var(--teal);padding:12px;font-size:15px}
+dialog{border:0;padding:0;width:min(860px,94vw);background:var(--bg);color:var(--ink);border-top:5px solid var(--teal)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.pv{display:grid;grid-template-columns:1fr 1fr}
+.pv .big{background:var(--soft);display:grid;place-items:center;padding:20px}
+.pv .info{padding:26px;display:flex;flex-direction:column;gap:10px}
+.pv h2{font-size:clamp(22px,2.6vw,28px)}
+.pv ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.pv .x{position:absolute;top:6px;right:6px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--c1);color:#fff;padding:12px 18px;border-left:4px solid var(--teal);z-index:60;transition:transform .3s;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.hide{display:none!important}
+@media(max-width:900px){.ql{grid-template-columns:repeat(2,minmax(0,1fr))}footer .f1 .wrap{grid-template-columns:1fr 1fr}.about .wrap{grid-template-columns:1fr}}
+@media(max-width:780px){.shop{grid-template-columns:1fr;gap:18px}.side{position:static}.side ul{display:flex;flex-wrap:wrap;padding:6px}.side li button,.side li a{border-left:0;border-bottom:3px solid transparent;min-height:40px}.side li .on{border-bottom-color:var(--teal)}.side .depts{display:none}.side.solo{display:none}}
+@media(max-width:900px){.hero{display:flex;flex-direction:column-reverse}.hero .txt{position:static;padding:28px max(5vw,16px) 4px}.hero svg{height:300px}}
+@media(max-width:600px){.top nav{display:none}.search{order:3;max-width:none;flex-basis:100%;margin:0}.head .wrap{justify-content:space-between}.hero .txt{position:static;padding:24px 16px 4px}.hero svg{height:260px}.pv{grid-template-columns:1fr}.pv .big{padding:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .body{padding:10px}.card .name{font-size:15px}.perks{grid-template-columns:1fr}footer .f1 .wrap{grid-template-columns:1fr}.cartbtn span{display:none}.mega{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes tw{50%{opacity:.35}}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Free delivery on orders over $99 · Australia-wide</span><nav><a href="#blog-soon">Blog</a><a href="#account">Account</a><a href="#" id="topCheckout">Checkout</a></nav></div></div>
+<header class="head"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36V14l4-3 4 3v-4h4V6l4-3 4 3v4h4v4l4-3 4 3v22z" fill="#00ADB5"/><path d="M16 36V27a4 4 0 0 1 8 0v9z" fill="#222831"/><path d="M20 3v-3" stroke="#D2DE32" stroke-width="1.5"/><path d="M20 0h6l-2 2 2 2h-6z" fill="#D2DE32"/></svg>Fort Crazypants</a>
+  <form class="search" id="searchForm" role="search"><input id="q" type="search" placeholder="What can we help you find?" aria-label="Search products"><button aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
+  <button class="cartbtn" id="cartBtn" aria-label="Open cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span>Cart</span><b id="count">0</b></button>
+</div></header>
+<nav class="nav" id="nav"><div class="wrap"><button class="shopall" id="shopAll" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="#222831"><rect y="2" width="16" height="2"/><rect y="7" width="16" height="2"/><rect y="12" width="16" height="2"/></svg>Shop All</button><div class="cats" id="cats"></div></div><div class="mega" id="mega"><div class="wrap" id="megaIn"></div></div></nav>
+
+<main id="home">
+  <section class="hero"><svg id="heroArt" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="txt"><h1>Transform your yard into a fort worth defending</h1><p>Furniture, outdoor living, fitness, kitchen and homewares, delivered to your door. Eight departments, one checkout.</p><a class="btn" href="#sale">Shop the sale</a></div></section>
+  <section class="band dark"><div class="wrap"><div class="sechead"><h3>Featured categories</h3><p>The departments our regulars raid first</p></div><div class="ql" id="ql"></div></div></section>
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v14c-120 22-240 22-360 0s-240-22-360 0-240 22-360 0-240-22-360 0z" fill="#393E46"/></svg>
+  <section class="band"><div class="wrap"><div class="sechead"><h3>Popular &amp; top rated</h3><p>Our best sellers this week, with the biggest markdowns</p></div><div class="grid" id="featured"></div></div></section>
+  <section class="band xmas"><div class="wrap"><div><h2>The Christmas shop is open</h2><p>Trees, wreaths, baubles and gifts for everyone in the fort.</p></div><a class="btn" href="#christmas">Shop Christmas</a></div></section>
+  <section class="band"><div class="wrap"><div class="sechead"><h3>New arrivals</h3><p>Just landed in the warehouse</p></div><div class="grid" id="newest"></div></div></section>
+  <section class="band about"><div class="wrap"><div><h2>Premium living essentials, without the premium</h2><p>Fort Crazypants started with one idea: a home should be a place you never want to leave. We stock the furniture, outdoor gear, fitness kit and kitchen tools that make that happen, and ship them straight from our warehouse to your door.</p><a class="btn" href="#shop">Browse everything</a></div>
+    <div class="perks"><div class="perk"><h4>Fast dispatch</h4><p>Most orders leave the warehouse within 2 business days.</p></div><div class="perk"><h4>30-day returns</h4><p>Change of mind? Send it back in its original packaging.</p></div><div class="perk"><h4>Secure payments</h4><p>Card, PayPal and buy-now-pay-later at checkout.</p></div><div class="perk"><h4>Real people</h4><p>Our support team answers seven days a week.</p></div></div></div></section>
+</main>
+
+<main id="list" class="band hide"><div class="wrap">
+  <div class="crumb"><a href="#">Home</a> / <span id="crumbCat"></span></div>
+  <div class="listhead"><div><h1 id="listTitle"></h1><span class="note" id="listCount"></span></div><label>Sort by <select id="sort"><option value="pop">Most popular</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="save">Biggest saving</option><option value="az">Name, A to Z</option></select></label></div>
+  <div class="shop"><aside class="side" id="side" aria-label="Filter products"></aside><div class="grid" id="results"></div></div>
+</div></main>
+
+<section class="band touch" id="contact"><div class="wrap"><h3>Get in touch</h3><h4>Questions about sizing, delivery or an order? We're here to help.</h4><a class="btn" href="#contact">Contact us</a><div class="contact"><span>Phone 1300 555 014</span><span>help@fortcrazypants.example</span><span>Mon to Sun, 8am to 8pm AEST</span></div></div></section>
+
+<footer>
+  <div class="band f1"><div class="wrap">
+    <div><h4>What can we help you find?</h4><form class="fsearch" id="fSearch"><input id="fq" type="search" placeholder="Search the store" aria-label="Search the store"><button class="btn" style="padding:0 16px">Go</button></form><p style="margin-top:16px;font-size:14px">Fort Crazypants · Home, outdoor and leisure since 2026.</p></div>
+    <div><h4>Information</h4><ul><li><a href="#contact">About us</a></li><li><a href="#contact">Contact us</a></li><li><a href="#contact">Shipping &amp; returns</a></li><li><a href="#contact">Privacy policy</a></li><li><a href="#contact">Terms &amp; conditions</a></li></ul></div>
+    <div><h4>My account</h4><ul><li><a href="#account">My account</a></li><li><a href="#account">Order history</a></li><li><a href="#account">Track orders</a></li><li><a href="#account">Address book</a></li></ul></div>
+    <div><h4>Shop</h4><ul id="fcats"></ul></div>
+  </div></div>
+  <div class="f2"><div class="wrap"><span>© Fort Crazypants. All rights reserved.</span><span>Sample catalogue: products, prices and contact details are placeholders.</span></div></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart"><div class="dhead"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div><div class="lines" id="lines"></div><div class="dfoot" id="dfoot"></div></aside>
+<dialog id="pv"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[
+ {id:'furniture',name:'Furniture',subs:{'Bedroom':['Beds & Bases','Mattresses','Side Tables'],'Living Room':['Sofas & Couches','Coffee Tables','Massage Chairs'],'Dining & Bar':['Dining Chairs','Bar Stools'],'Office':['Office Desks','Office Chairs']}},
+ {id:'sports-fitness',name:'Sports & Fitness',subs:{'Cardio & Fitness':['Treadmills','Exercise Bikes','Boxing'],'Strength Training':['Dumbbells & Weights'],'Seasonal & Adventure':['Stand Up Paddle Boards'],'Everyday Sports':['Trampolines','Pickleball']}},
+ {id:'outdoors',name:'Outdoors & Leisure',subs:{'Outdoor Furniture':['Outdoor Tables','Outdoor Chairs','Gazebos','Umbrellas','Fire Pits'],'Camping & Hiking':['Camping Tents','Portable Fridges'],'Pools & Water':['Swimming Pools'],'Outdoor BBQ':['BBQs & Grills']}},
+ {id:'homewares',name:'Homewares',subs:{'Home Decor':['Artificial Plants','Floor Rugs'],'Lighting':['Festoon Lights','Floor Lamps'],'Appliances':['Fans & Heaters'],'Home Improvement':['Shelving & Bookcases']}},
+ {id:'kitchen',name:'Kitchen & Dining',subs:{'Kitchen Appliances':['Air Fryers','Ice Makers','Juicers & Blenders','Slushie Machines','Wine Fridges'],'Cookware':['Cast Iron & Dutch Ovens']}},
+ {id:'bed-bath',name:'Bed & Bath',subs:{'Bedding':['Sheet Sets','Pillows','Blankets'],'Bathroom':['Towels']}},
+ {id:'kids-pets',name:'Kids & Pets',subs:{'Kids':['Ride On Toys','Play Tables','Cots'],'Dog Supplies':['Dog Beds','Bowls & Feeders'],'Cat Supplies':['Cat Trees']}},
+ {id:'christmas',name:'Christmas',subs:{'Christmas':['Christmas Trees','Wreaths','Baubles','Decorations']}}
+];
+// name, category, subcategory, price, was, kind, colour, new
+const RAW=[
+['Marble-look nesting coffee table set','furniture','Coffee Tables',368.95,399,'table','#d9d4cc'],
+['Metal bed frame with 2 drawers, King Single','furniture','Beds & Bases',172.95,274.99,'bed','#3a3f46'],
+['Slimline metal bed base, Single','furniture','Beds & Bases',99.95,159.99,'bed','#e6e6e6'],
+['Pocket spring mattress, Queen','furniture','Mattresses',499,899,'mattress','#f1f1f1',1],
+['Oak bedside table with drawer','furniture','Side Tables',89.95,139,'shelf','#b98a5a'],
+['Three-seater linen sofa, Sage','furniture','Sofas & Couches',899,1299,'sofa','#8fa58a',1],
+['3D zero-gravity massage recliner','furniture','Massage Chairs',1530.95,2499.99,'sofa','#3d3530'],
+['Rubberwood dining chairs, set of 2','furniture','Dining Chairs',159.99,0,'chair','#c79b6a'],
+['Velvet swivel bar stools, set of 2, Ivory','furniture','Bar Stools',184.95,199,'stool','#efe6d6'],
+['Electric standing desk, 140cm','furniture','Office Desks',429.95,599,'desk','#c49a6c',1],
+['Mesh ergonomic office chair','furniture','Office Chairs',189.95,279,'chair','#2b2f35'],
+['Folding treadmill, 12km/h','sports-fitness','Treadmills',649,999,'treadmill','#2f343b'],
+['Magnetic spin exercise bike','sports-fitness','Exercise Bikes',379.95,549,'bike','#00ADB5'],
+['Music punching box with 12oz gloves','sports-fitness','Boxing',87.99,0,'boxing','#d23b3b',1],
+['Adjustable dumbbells, 2 x 24kg','sports-fitness','Dumbbells & Weights',299.95,459,'weights','#3a3f46'],
+['Inflatable stand up paddle board, 10\'6"','sports-fitness','Stand Up Paddle Boards',349,499,'sup','#00ADB5'],
+['14ft round trampoline with safety net','sports-fitness','Trampolines',529,799,'trampoline','#2b6cb0'],
+['Pickleball paddle set of 4 with balls','sports-fitness','Pickleball',69.95,0,'racket','#D2DE32',1],
+['Steel frame pool with filter pump, 366 x 100cm','outdoors','Swimming Pools',364.95,611.99,'pool','#3f8fd2'],
+['Steel frame round pool, 427 x 107cm, White','outdoors','Swimming Pools',423.95,716.99,'pool','#e8e8e8'],
+['5-piece wicker outdoor dining set, Black','outdoors','Outdoor Tables',488.95,766.99,'table','#2b2b2b'],
+['Wicker steel outdoor dining chairs, pair','outdoors','Outdoor Chairs',232.95,347.99,'chair','#4a4038'],
+['3 x 3m pop-up gazebo with side walls','outdoors','Gazebos',189.95,299,'gazebo','#e9eef0'],
+['3m cantilever umbrella with crank','outdoors','Umbrellas',249.95,399,'umbrella','#00ADB5'],
+['Corten steel fire pit bowl, 80cm','outdoors','Fire Pits',159.95,229,'firepit','#8a4b2a',1],
+['Six-person dome tent','outdoors','Camping Tents',219.95,329,'tent','#5f8f4e'],
+['45L dual-zone portable fridge','outdoors','Portable Fridges',549,799,'cooler','#3a3f46'],
+['Four-burner gas BBQ with side burner','outdoors','BBQs & Grills',599,899,'bbq','#3a3f46'],
+['Solar festoon lights, 20m','homewares','Festoon Lights',59.95,89,'lights','#D2DE32',1],
+['Arc floor lamp with marble base','homewares','Floor Lamps',149.95,219,'lamp','#c9a227'],
+['Artificial olive tree, 150cm','homewares','Artificial Plants',129.95,179,'plant','#7d8f5a'],
+['Shaggy floor rug, 200 x 290cm','homewares','Floor Rugs',189.95,299,'rug','#b9b2a6'],
+['Heat and cool pedestal fan with timer','homewares','Fans & Heaters',330.95,0,'fan','#f0f0f0'],
+['Six-tier ladder bookcase','homewares','Shelving & Bookcases',139.95,199,'shelf','#6b4f3a'],
+['5L touch-dial air fryer','kitchen','Air Fryers',207.95,337.26,'fryer','#2b2f35'],
+['Commercial ice maker, 60kg a day','kitchen','Ice Makers',529.95,914.99,'fridge','#c9ced4'],
+['2L high-speed blender','kitchen','Juicers & Blenders',129.95,189,'blender','#d23b3b'],
+['Slushie and margarita machine','kitchen','Slushie Machines',289,399,'blender','#00ADB5',1],
+['34-bottle dual-zone wine fridge','kitchen','Wine Fridges',499,699,'fridge','#2b2f35'],
+['Cast iron steak skillet, 26cm','kitchen','Cast Iron & Dutch Ovens',76.99,0,'pan','#2b2f35'],
+['Enamel cast iron Dutch oven, 6L','kitchen','Cast Iron & Dutch Ovens',119.95,169,'pot','#c0392b'],
+['1000TC Egyptian cotton sheet set, Queen, Violet','bed-bath','Sheet Sets',82.95,219,'sheets','#7b5ea7'],
+['1000TC Egyptian cotton sheet set, Mega King, Charcoal','bed-bath','Sheet Sets',98.95,0,'sheets','#4a4f57'],
+['Thermal microplush sheet set, Aubergine','bed-bath','Sheet Sets',52.95,119,'sheets','#5b2e4f'],
+['400TC bamboo cotton sheet set, Queen, White','bed-bath','Sheet Sets',179.95,199.95,'sheets','#f4f4f2',1],
+['Memory foam pillows, pair','bed-bath','Pillows',59.95,89,'pillow','#eef0f2'],
+['Weighted blanket, 7kg','bed-bath','Blankets',99.95,149,'sheets','#8a9bb0'],
+['Seven-piece cotton towel set','bed-bath','Towels',49.95,79,'towel','#00ADB5'],
+['12V kids ride-on car with remote','kids-pets','Ride On Toys',229.95,329,'car','#d23b3b'],
+['Kids table and two chairs set','kids-pets','Play Tables',89.95,129,'table','#f2c14e'],
+['Wooden convertible cot','kids-pets','Cots',299,449,'bed','#e9dcc8'],
+['Elevated pet bed, XL','kids-pets','Dog Beds',73.99,0,'dogbed','#3a3f46'],
+['6L automatic pet feeder','kids-pets','Bowls & Feeders',79.95,119,'bowl','#f0f0f0',1],
+['180cm multi-level cat tree','kids-pets','Cat Trees',119.95,179,'cattree','#c8b89a'],
+['2.1m pre-lit Christmas tree','christmas','Christmas Trees',179.95,259,'xtree','#2f6b3f',1],
+['Pre-lit Christmas wreath, 60cm','christmas','Wreaths',49.95,79,'wreath','#2f6b3f'],
+['Shatterproof baubles, 40 pack','christmas','Baubles',29.95,44.95,'bauble','#c0392b'],
+['Inflatable Santa sleigh, 2.4m','christmas','Decorations',89.95,139,'gift','#c0392b',1]
+];
+const P=RAW.map((r,i)=>({id:i,name:r[0],cat:r[1],sub:r[2],price:r[3],was:r[4],kind:r[5],col:r[6],isNew:!!r[7],pop:(i*37)%RAW.length}));
+const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
+const money=n=>'$'+n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sh=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return'#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')};
+
+// product drawings, viewBox 0 0 120 100, floor at y=86
+const D={
+table:c=>`<rect x="14" y="40" width="92" height="9" rx="2" fill="${c}"/><rect x="14" y="47" width="92" height="3" fill="${sh(c,-.3)}"/><rect x="22" y="50" width="6" height="36" fill="${sh(c,-.25)}"/><rect x="92" y="50" width="6" height="36" fill="${sh(c,-.25)}"/><rect x="50" y="50" width="20" height="10" fill="${sh(c,-.15)}"/>`,
+bed:c=>`<rect x="10" y="30" width="8" height="56" fill="${sh(c,-.2)}"/><rect x="102" y="48" width="8" height="38" fill="${sh(c,-.2)}"/><rect x="16" y="52" width="90" height="16" fill="${c}"/><rect x="18" y="44" width="86" height="10" rx="3" fill="#f5f5f5"/><rect x="20" y="38" width="22" height="9" rx="4" fill="#fff" stroke="#ddd"/><rect x="50" y="42" width="54" height="12" rx="2" fill="#00ADB5" opacity=".75"/><rect x="18" y="68" width="86" height="4" fill="${sh(c,-.35)}"/>`,
+mattress:c=>`<rect x="12" y="48" width="96" height="26" rx="5" fill="${c}" stroke="#ccc"/><rect x="12" y="48" width="96" height="7" rx="4" fill="#fff"/><path d="M14 62h92" stroke="#00ADB5" stroke-width="2" stroke-dasharray="4 4"/><rect x="16" y="74" width="88" height="6" fill="#bbb"/>`,
+sofa:c=>`<rect x="16" y="34" width="88" height="28" rx="6" fill="${sh(c,-.12)}"/><rect x="10" y="50" width="100" height="22" rx="5" fill="${c}"/><rect x="8" y="44" width="16" height="30" rx="6" fill="${sh(c,-.2)}"/><rect x="96" y="44" width="16" height="30" rx="6" fill="${sh(c,-.2)}"/><path d="M60 52v18" stroke="${sh(c,-.25)}"/><rect x="18" y="74" width="4" height="12" fill="#3a2a1e"/><rect x="98" y="74" width="4" height="12" fill="#3a2a1e"/>`,
+chair:c=>`<rect x="38" y="14" width="40" height="38" rx="5" fill="${c}"/><rect x="34" y="52" width="48" height="10" rx="3" fill="${sh(c,.15)}"/><rect x="34" y="60" width="48" height="3" fill="${sh(c,-.3)}"/><rect x="38" y="63" width="5" height="23" fill="${sh(c,-.25)}"/><rect x="73" y="63" width="5" height="23" fill="${sh(c,-.25)}"/><path d="M44 22h28M44 30h28M44 38h28" stroke="${sh(c,-.2)}" stroke-width="2"/>`,
+stool:c=>`<ellipse cx="44" cy="38" rx="16" ry="7" fill="${c}"/><rect x="28" y="30" width="32" height="8" rx="4" fill="${sh(c,.1)}"/><rect x="42" y="42" width="4" height="34" fill="#9a9a9a"/><ellipse cx="44" cy="80" rx="11" ry="3" fill="#777"/><ellipse cx="80" cy="44" rx="16" ry="7" fill="${c}"/><rect x="64" y="36" width="32" height="8" rx="4" fill="${sh(c,.1)}"/><rect x="78" y="48" width="4" height="32" fill="#9a9a9a"/><ellipse cx="80" cy="82" rx="11" ry="3" fill="#777"/>`,
+desk:c=>`<rect x="12" y="38" width="96" height="7" fill="${c}"/><rect x="12" y="45" width="96" height="2" fill="${sh(c,-.3)}"/><rect x="22" y="47" width="6" height="36" fill="#555"/><rect x="92" y="47" width="6" height="36" fill="#555"/><rect x="14" y="83" width="22" height="3" fill="#444"/><rect x="84" y="83" width="22" height="3" fill="#444"/><rect x="48" y="16" width="30" height="20" rx="2" fill="#222831"/><rect x="51" y="19" width="24" height="14" fill="#00ADB5"/><rect x="61" y="36" width="4" height="3" fill="#444"/>`,
+shelf:c=>`<rect x="34" y="12" width="52" height="74" fill="${sh(c,-.2)}"/><rect x="38" y="16" width="44" height="66" fill="${sh(c,.25)}"/>${[30,46,62].map(y=>`<rect x="38" y="${y}" width="44" height="3" fill="${c}"/>`).join('')}<rect x="42" y="20" width="6" height="10" fill="#00ADB5"/><rect x="49" y="22" width="5" height="8" fill="#D2DE32"/><circle cx="70" cy="40" r="5" fill="#7d8f5a"/><rect x="44" y="52" width="16" height="10" fill="#393E46"/>`,
+treadmill:c=>`<path d="M14 78l70-12 6 6-70 12z" fill="${c}"/><path d="M20 76l62-10" stroke="#666" stroke-width="3"/><rect x="82" y="22" width="5" height="48" transform="rotate(8 84 46)" fill="${sh(c,.2)}"/><rect x="74" y="16" width="26" height="10" rx="3" fill="#222831"/><rect x="78" y="18" width="12" height="5" fill="#00ADB5"/>`,
+bike:c=>`<circle cx="30" cy="70" r="14" fill="none" stroke="#444" stroke-width="5"/><path d="M30 70l26-6 22-30M56 64l-4-30M44 32h16" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M74 30h14" stroke="#222" stroke-width="5" stroke-linecap="round"/><rect x="20" y="82" width="70" height="4" fill="#444"/>`,
+boxing:c=>`<rect x="56" y="26" width="8" height="60" fill="#444"/><rect x="40" y="80" width="40" height="6" fill="#333"/><circle cx="60" cy="24" r="16" fill="#222831"/><circle cx="60" cy="24" r="9" fill="${c}"/><circle cx="60" cy="24" r="3" fill="#D2DE32"/><path d="M22 58c0-12 18-12 18 0v8c0 6-18 6-18 0z" fill="${c}"/><path d="M80 58c0-12 18-12 18 0v8c0 6-18 6-18 0z" fill="${sh(c,-.2)}"/>`,
+weights:c=>`<rect x="22" y="50" width="76" height="6" fill="#999"/>${[16,26,88,98].map((x,i)=>`<rect x="${x-4}" y="${i%3?36:32}" width="9" height="${i%3?34:42}" rx="2" fill="${i%3?sh(c,.2):c}"/>`).join('')}<rect x="30" y="72" width="60" height="5" fill="#999"/><rect x="24" y="66" width="8" height="16" fill="${c}"/><rect x="88" y="66" width="8" height="16" fill="${c}"/>`,
+sup:c=>`<path d="M8 76c20-8 84-8 104 0-20 8-84 8-104 0z" fill="${c}"/><path d="M16 76h88" stroke="#fff" stroke-width="2"/><rect x="84" y="8" width="4" height="64" transform="rotate(12 86 40)" fill="#333"/><path d="M90 66l6 14-8 1z" fill="#333"/>`,
+trampoline:c=>`<ellipse cx="60" cy="60" rx="50" ry="12" fill="${c}"/><ellipse cx="60" cy="60" rx="42" ry="8" fill="#222831"/>${[16,40,80,104].map(x=>`<rect x="${x-2}" y="${x<60?60:60}" width="4" height="26" fill="#777"/><rect x="${x-1}" y="18" width="2" height="42" fill="#aaa"/>`).join('')}<path d="M15 18q45-10 90 0" stroke="#aaa" fill="none" stroke-width="2"/>`,
+racket:c=>`<rect x="26" y="14" width="34" height="44" rx="14" fill="${c}"/><rect x="38" y="56" width="10" height="26" rx="3" fill="#222831"/><rect x="58" y="18" width="34" height="44" rx="14" fill="${sh(c,-.25)}" transform="rotate(14 75 40)"/><circle cx="96" cy="78" r="8" fill="#f2c14e"/><circle cx="94" cy="76" r="1.5" fill="#fff"/>`,
+pool:c=>`<ellipse cx="60" cy="72" rx="52" ry="12" fill="${sh(c,-.25)}"/><rect x="8" y="42" width="104" height="30" fill="${c}"/><ellipse cx="60" cy="42" rx="52" ry="12" fill="${sh(c,.2)}"/><ellipse cx="60" cy="44" rx="46" ry="9" fill="#5fc8e8"/><path d="M30 44q10-4 20 0t20 0 20 0" stroke="#fff" fill="none" opacity=".7"/>${[14,36,60,84,106].map(x=>`<rect x="${x-1}" y="44" width="2" height="28" fill="${sh(c,-.35)}"/>`).join('')}`,
+gazebo:c=>`<path d="M10 34l50-20 50 20z" fill="${c}"/><path d="M10 34h100v6H10z" fill="#00ADB5"/><rect x="14" y="40" width="4" height="46" fill="#777"/><rect x="102" y="40" width="4" height="46" fill="#777"/><path d="M18 40h20v46H18z" fill="${c}" opacity=".6"/>`,
+umbrella:c=>`<path d="M14 40q38-34 76 0z" fill="${c}"/><path d="M14 40q8-6 15 0 8-6 15 0 8-6 16 0 8-6 15 0 8-6 15 0" fill="${sh(c,-.2)}"/><path d="M52 24v4M100 14v72" stroke="#555" stroke-width="3"/><path d="M52 24L100 14" stroke="#555" stroke-width="3"/><rect x="88" y="82" width="24" height="4" fill="#444"/>`,
+firepit:c=>`<path d="M16 54h88l-10 22H26z" fill="${c}"/><ellipse cx="60" cy="54" rx="44" ry="7" fill="${sh(c,-.3)}"/><path d="M46 52q4-22 14-28 2 12 10 14 0-8 6-12 6 14-4 26z" fill="#f39c12"/><path d="M54 52q2-12 8-16 2 8 6 10-2 6-4 6z" fill="#D2DE32"/><rect x="36" y="76" width="6" height="10" fill="${sh(c,-.4)}"/><rect x="78" y="76" width="6" height="10" fill="${sh(c,-.4)}"/>`,
+tent:c=>`<path d="M10 82L60 22l50 60z" fill="${c}"/><path d="M60 22l50 60H82z" fill="${sh(c,-.25)}"/><path d="M48 82l12-30 12 30z" fill="#222831"/><path d="M60 22L60 14" stroke="#555" stroke-width="2"/>`,
+cooler:c=>`<rect x="20" y="38" width="80" height="44" rx="6" fill="${c}"/><rect x="18" y="30" width="84" height="12" rx="4" fill="${sh(c,.2)}"/><rect x="30" y="50" width="22" height="10" rx="2" fill="#00ADB5"/><text x="41" y="58" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif">-4°</text><rect x="70" y="20" width="24" height="5" rx="2" fill="#777"/>`,
+bbq:c=>`<rect x="20" y="40" width="70" height="30" fill="${c}"/><path d="M20 40q35-26 70 0z" fill="${sh(c,.15)}"/><rect x="90" y="44" width="22" height="5" fill="${sh(c,.2)}"/><rect x="40" y="30" width="30" height="4" rx="2" fill="#aaa"/>${[30,42,54,66,78].map(x=>`<circle cx="${x}" cy="62" r="3" fill="#00ADB5"/>`).join('')}<rect x="24" y="70" width="4" height="16" fill="#555"/><rect x="82" y="70" width="4" height="16" fill="#555"/>`,
+lights:c=>`<path d="M4 20q28 22 56 0t56 0" stroke="#444" stroke-width="2" fill="none"/>${[14,28,42,74,88,102].map((x,i)=>{const y=20+Math.sin((x/56)*Math.PI)*10*(x<60?1:1);return`<rect x="${x-1}" y="${y}" width="2" height="5" fill="#444"/><circle class="bulb" style="animation-delay:${i*.4}s" cx="${x}" cy="${y+11}" r="6" fill="${c}"/>`}).join('')}<rect x="54" y="60" width="12" height="24" fill="#555"/><rect x="46" y="52" width="28" height="8" fill="#00ADB5"/>`,
+lamp:c=>`<path d="M36 82V40q0-28 40-26" stroke="${c}" stroke-width="4" fill="none"/><path d="M64 14h28l-6 14H70z" fill="#222831"/><ellipse cx="78" cy="30" rx="8" ry="2" fill="#f7e27a"/><ellipse cx="36" cy="82" rx="16" ry="5" fill="#ddd" stroke="#bbb"/>`,
+plant:c=>`<path d="M44 66h32l-4 20H48z" fill="#d9d4cc"/><path d="M60 66V30" stroke="#6b4f3a" stroke-width="3"/>${[[50,30],[70,26],[60,18],[46,42],[74,40],[56,48],[66,50]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${8+i%3*2}" ry="5" transform="rotate(${i*25} ${x} ${y})" fill="${i%2?c:sh(c,.2)}"/>`).join('')}`,
+rug:c=>`<path d="M14 70l20-30h72l-20 30z" fill="${c}"/><path d="M22 66l15-22h60l-15 22z" fill="none" stroke="${sh(c,-.25)}" stroke-width="2"/><path d="M14 70h72v5H14z" fill="${sh(c,-.2)}"/>`,
+fan:c=>`<circle cx="60" cy="32" r="22" fill="${c}" stroke="#bbb" stroke-width="2"/>${[0,120,240].map(a=>`<ellipse cx="60" cy="22" rx="6" ry="10" fill="#00ADB5" opacity=".7" transform="rotate(${a} 60 32)"/>`).join('')}<circle cx="60" cy="32" r="4" fill="#555"/><rect x="58" y="54" width="4" height="28" fill="#aaa"/><ellipse cx="60" cy="83" rx="16" ry="4" fill="#999"/>`,
+fryer:c=>`<rect x="32" y="20" width="56" height="60" rx="14" fill="${c}"/><rect x="38" y="48" width="44" height="26" rx="5" fill="${sh(c,.15)}"/><circle cx="60" cy="34" r="8" fill="#222"/><circle cx="60" cy="34" r="5" fill="#00ADB5"/><rect x="52" y="60" width="16" height="4" rx="2" fill="#999"/>`,
+fridge:c=>`<rect x="36" y="10" width="48" height="76" rx="4" fill="${c}"/><rect x="40" y="16" width="40" height="64" rx="2" fill="#222831"/>${[28,40,52,64].map(y=>`<rect x="44" y="${y}" width="32" height="2" fill="#777"/><ellipse cx="${50+(y%3)*6}" cy="${y-3}" rx="6" ry="2.5" fill="#7a1f2b"/>`).join('')}<rect x="78" y="34" width="2" height="22" fill="#ccc"/>`,
+blender:c=>`<path d="M44 14h32l-4 46H48z" fill="#cfe8ea" opacity=".85" stroke="#9ab"/><path d="M47 40h26l-2 20H49z" fill="${c}" opacity=".7"/><rect x="42" y="10" width="36" height="6" rx="2" fill="#222831"/><rect x="40" y="60" width="40" height="24" rx="4" fill="${c}"/><circle cx="60" cy="72" r="5" fill="#eee"/>`,
+pan:c=>`<ellipse cx="50" cy="56" rx="36" ry="13" fill="${c}"/><ellipse cx="50" cy="53" rx="30" ry="9" fill="${sh(c,.15)}"/><rect x="84" y="50" width="32" height="7" rx="3" fill="${c}" transform="rotate(-8 84 53)"/><path d="M40 52q6-4 14 0" stroke="#8a4b2a" stroke-width="5" stroke-linecap="round"/>`,
+pot:c=>`<path d="M26 40h68v26q0 16-34 16T26 66z" fill="${c}"/><ellipse cx="60" cy="40" rx="34" ry="8" fill="${sh(c,-.25)}"/><path d="M30 34q30-14 60 0" fill="${sh(c,.1)}"/><rect x="54" y="22" width="12" height="7" rx="3" fill="#333"/><rect x="14" y="44" width="12" height="6" rx="3" fill="#333"/><rect x="94" y="44" width="12" height="6" rx="3" fill="#333"/>`,
+sheets:c=>`<rect x="18" y="58" width="84" height="22" rx="2" fill="${c}"/><rect x="22" y="40" width="76" height="20" rx="2" fill="${sh(c,.18)}"/><rect x="26" y="24" width="68" height="18" rx="2" fill="${sh(c,.32)}"/><path d="M18 69h84M22 50h76M26 33h68" stroke="#fff" opacity=".4"/>`,
+pillow:c=>`<path d="M16 50q0-18 22-18h44q22 0 22 18t-22 18H38q-22 0-22-18z" fill="${c}" stroke="#cfd3d7"/><path d="M22 66q0-12 18-12h40q18 0 18 12t-18 14H40q-18 0-18-14z" fill="#fff" stroke="#cfd3d7"/>`,
+towel:c=>`<rect x="18" y="62" width="84" height="18" rx="4" fill="${c}"/><rect x="24" y="46" width="72" height="16" rx="4" fill="${sh(c,.3)}"/><rect x="30" y="32" width="60" height="14" rx="4" fill="#fff" stroke="#ddd"/><path d="M18 74h84" stroke="#fff" stroke-width="2"/>`,
+car:c=>`<path d="M14 66V52l14-4 12-14h36l14 14h16v18z" fill="${c}"/><path d="M44 38h14v10H36zM62 38h12l8 10H62z" fill="#cfe8ea"/><circle cx="34" cy="70" r="10" fill="#222"/><circle cx="34" cy="70" r="4" fill="#bbb"/><circle cx="90" cy="70" r="10" fill="#222"/><circle cx="90" cy="70" r="4" fill="#bbb"/><rect x="100" y="54" width="6" height="4" fill="#D2DE32"/>`,
+dogbed:c=>`<rect x="14" y="48" width="92" height="14" rx="3" fill="${c}"/><rect x="18" y="44" width="84" height="6" fill="#4a4f57"/><path d="M18 62l-4 22M102 62l4 22M40 62v22M80 62v22" stroke="#777" stroke-width="4"/><circle cx="74" cy="34" r="10" fill="#c8a06a"/><ellipse cx="56" cy="40" rx="18" ry="7" fill="#c8a06a"/><path d="M78 26l4-6 2 9z" fill="#8a6a40"/><circle cx="77" cy="33" r="1.5" fill="#222"/>`,
+bowl:c=>`<rect x="40" y="14" width="40" height="50" rx="6" fill="${c}" stroke="#ccc"/><rect x="44" y="18" width="32" height="20" rx="3" fill="#cfe8ea"/><circle cx="60" cy="50" r="5" fill="#00ADB5"/><path d="M30 66h60l-6 16H36z" fill="#222831"/><ellipse cx="60" cy="66" rx="30" ry="4" fill="#c8a06a"/>`,
+cattree:c=>`<rect x="40" y="20" width="6" height="64" fill="#e8dcc2"/><rect x="74" y="38" width="6" height="46" fill="#e8dcc2"/><rect x="26" y="14" width="36" height="8" rx="3" fill="${c}"/><rect x="58" y="34" width="38" height="8" rx="3" fill="${c}"/><rect x="30" y="54" width="30" height="20" rx="3" fill="${sh(c,-.2)}"/><circle cx="45" cy="64" r="6" fill="#222831"/><rect x="20" y="82" width="80" height="4" fill="${sh(c,-.3)}"/><path d="M80 34q-2-10 4-12l2 4 4-4 2 12z" fill="#555"/>`,
+xtree:c=>`<path d="M60 8l26 30H72l20 24H76l22 20H22l22-20H28l20-24H34z" fill="${c}"/><rect x="54" y="82" width="12" height="6" fill="#6b4f3a"/>${[[52,30],[68,44],[46,56],[74,66],[40,74],[60,64]].map(([x,y],i)=>`<circle class="bulb" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="3" fill="${i%2?'#D2DE32':'#c0392b'}"/>`).join('')}<path d="M60 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="#D2DE32"/>`,
+wreath:c=>`<circle cx="60" cy="48" r="30" fill="none" stroke="${c}" stroke-width="16"/><circle cx="60" cy="48" r="30" fill="none" stroke="${sh(c,.25)}" stroke-width="4" stroke-dasharray="3 7"/>${[0,60,120,180,240,300].map((a,i)=>`<circle class="bulb" style="animation-delay:${i*.3}s" cx="${60+30*Math.cos(a*Math.PI/180)}" cy="${48+30*Math.sin(a*Math.PI/180)}" r="3.5" fill="#D2DE32"/>`).join('')}<path d="M50 78l10-8 10 8-4 8-6-5-6 5z" fill="#c0392b"/>`,
+bauble:c=>`${[[36,52,18,c],[72,58,16,'#00ADB5'],[56,30,12,'#D2DE32']].map(([x,y,r,f])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><path d="M${x-r*.5} ${y-r*.4}a${r*.6} ${r*.6} 0 0 1 ${r*.5}-${r*.3}" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><rect x="${x-3}" y="${y-r-4}" width="6" height="5" fill="#bbb"/>`).join('')}`,
+gift:c=>`<rect x="22" y="44" width="76" height="40" fill="${c}"/><rect x="18" y="34" width="84" height="12" fill="${sh(c,.15)}"/><rect x="56" y="34" width="8" height="50" fill="#D2DE32"/><path d="M60 34q-18-18-22-4t22 4q18-18 22-4t-22 4" fill="#D2DE32"/>`
+};
+const art=(p,shadow=true)=>`<svg viewBox="0 0 120 100" aria-hidden="true">${shadow?'<ellipse cx="60" cy="87" rx="48" ry="4" fill="#000" opacity=".1"/>':''}${(D[p.kind]||D.gift)(p.col)}</svg>`;
+
+// cart
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('fc-cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fc-cart',JSON.stringify(cart))}catch(e){}};
+const $=id=>document.getElementById(id);
+let toastT;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)};
+const add=(id,n=1)=>{cart[id]=(cart[id]||0)+n;save();renderCart();toast(`Added to cart: ${P[id].name}`)};
+
+const card=p=>{const off=p.was?Math.round((1-p.price/p.was)*100):0;return`<article class="card"><button class="pic" data-view="${p.id}" aria-label="View ${esc(p.name)}">${art(p)}${off?`<span class="tag">Save ${off}%</span>`:p.isNew?'<span class="tag new">New</span>':''}</button><div class="body"><span class="sub">${esc(p.sub)}</span><button class="name" data-view="${p.id}">${esc(p.name)}</button><div class="price"><b>${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s>`:''}</div><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`};
+
+// nav
+$('cats').innerHTML=[{id:'new-arrivals',name:'New'},...CATS,{id:'sale',name:'Sale'}].map(c=>`<a href="#${c.id}" data-cat="${c.id}" class="${c.id==='sale'?'hot':''}">${c.name}</a>`).join('');
+$('megaIn').innerHTML=CATS.map(c=>`<div><h4><a href="#${c.id}">${c.name}</a></h4><p>${Object.values(c.subs).flat().map(s=>`<a href="#${c.id}" data-sub="${esc(s)}">${esc(s)}</a>`).join('<br>')}</p></div>`).join('');
+$('fcats').innerHTML=CATS.map(c=>`<li><a href="#${c.id}">${c.name}</a></li>`).join('');
+const mega=$('mega');
+$('shopAll').addEventListener('click',()=>{if(innerWidth<=600){location.hash='shop';return}const o=mega.classList.toggle('open');$('shopAll').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('#nav'))mega.classList.remove('open')});
+
+// home tiles
+const QL=[['outdoors','Outdoor living','Shop now',P[23]],['furniture','Furniture','Shop now',P[5]],['sports-fitness','Sports & fitness','Shop now',P[12]],['kitchen','Kitchen & dining','Shop now',P[34]]];
+$('ql').innerHTML=QL.map(([id,t,s,p])=>`<a class="qlk" href="#${id}"><div class="art">${art(p)}</div><h3>${t}</h3><h4>${s}</h4></a>`).join('');
+$('featured').innerHTML=[...P].filter(p=>p.was).sort((a,b)=>(b.was-b.price)-(a.was-a.price)).slice(0,8).map(card).join('');
+$('newest').innerHTML=P.filter(p=>p.isNew).slice(0,8).map(card).join('');
+
+// listing
+let curSub='All',curSort='pop',curView='';
+const list=()=>{
+  const h=curView;let items,title;
+  const qm=h.startsWith('search-');
+  if(qm){const q=decodeURIComponent(h.slice(7)).toLowerCase();title=`Results for "${q}"`;items=P.filter(p=>(p.name+' '+p.sub+' '+catName(p.cat)).toLowerCase().includes(q))}
+  else if(h==='sale'){title='Black Friday sale';items=P.filter(p=>p.was)}
+  else if(h==='new-arrivals'){title='New arrivals';items=P.filter(p=>p.isNew)}
+  else if(h==='shop'){title='Shop all';items=P.slice()}
+  else{title=catName(h);items=P.filter(p=>p.cat===h)}
+  const subs=[...new Set(items.map(p=>p.sub))];
+  if(!subs.includes(curSub))curSub='All';
+  $('side').classList.toggle('solo',subs.length<2);
+  const cnt=s=>s==='All'?items.length:items.filter(p=>p.sub===s).length;
+  $('side').innerHTML=(subs.length>1?`<h4>${esc(title)}</h4><ul>${['All',...subs].map(s=>`<li><button class="${s===curSub?'on':''}" data-chip="${esc(s)}"><span>${s==='All'?'All products':esc(s)}</span><small>${cnt(s)}</small></button></li>`).join('')}</ul>`:'')+`<div class="depts"><h4>Departments</h4><ul>${[{id:'shop',name:'Shop all'},...CATS,{id:'sale',name:'Sale'}].map(c=>`<li><a href="#${c.id}" class="${c.id===h?'on':''}"><span>${c.name}</span></a></li>`).join('')}</ul></div>`;
+  if(curSub!=='All')items=items.filter(p=>p.sub===curSub);
+  const S={pop:(a,b)=>a.pop-b.pop,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,save:(a,b)=>(b.was?b.was-b.price:0)-(a.was?a.was-a.price:0),az:(a,b)=>a.name.localeCompare(b.name)};
+  items.sort(S[curSort]);
+  $('listTitle').textContent=title;$('crumbCat').textContent=title;
+  $('listCount').textContent=`${items.length} product${items.length===1?'':'s'}`;
+  $('results').innerHTML=items.length?items.map(card).join(''):`<div class="empty">Nothing matched. Try another word, or <a href="#shop" style="color:var(--teal)">browse everything</a>.</div>`;
+};
+const route=()=>{
+  const h=location.hash.slice(1);mega.classList.remove('open');
+  const known=h==='shop'||h==='sale'||h==='new-arrivals'||h.startsWith('search-')||CATS.some(c=>c.id===h);
+  document.querySelectorAll('#cats a').forEach(a=>a.classList.toggle('on',a.dataset.cat===h));
+  if(h==='contact'||h==='account'||h==='blog-soon'){if(h==='contact')$('contact').scrollIntoView();else toast('Accounts and blog are coming soon to this demo store');return}
+  $('home').classList.toggle('hide',known);$('list').classList.toggle('hide',!known);
+  if(known){if(h!==curView){curView=h;curSub=pendingSub||'All'}pendingSub=null;list();scrollTo(0,0)}
+};
+let pendingSub=null;
+addEventListener('hashchange',route);
+$('sort').addEventListener('change',e=>{curSort=e.target.value;list()});
+const doSearch=v=>{v=v.trim();if(v)location.hash='search-'+encodeURIComponent(v)};
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();doSearch($('q').value)});
+$('fSearch').addEventListener('submit',e=>{e.preventDefault();doSearch($('fq').value)});
+
+// product view
+const pv=$('pv');
+const view=id=>{const p=P[id];pv.innerHTML=`<div class="pv" style="position:relative"><div class="big">${art(p)}</div><div class="info"><span class="sub note">${esc(catName(p.cat))} / ${esc(p.sub)}</span><h2>${esc(p.name)}</h2><div class="price"><b>${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s><span class="off">Save ${money(p.was-p.price)}</span>`:''}</div><ul><li>Ships in 1 to 3 business days</li><li>Free delivery on orders over $99</li><li>12-month warranty, 30-day change-of-mind returns</li></ul><div class="qty" style="align-self:start"><button data-q="-1" aria-label="Less">−</button><span id="pvq">1</span><button data-q="1" aria-label="More">+</button></div><button class="btn" data-pvadd="${p.id}">Add to cart</button></div><button class="x" data-close aria-label="Close">×</button></div>`;pv.showModal()};
+pv.addEventListener('click',e=>{if(e.target===pv||e.target.closest('[data-close]'))pv.close();const q=e.target.closest('[data-q]');if(q){const s=$('pvq');s.textContent=Math.max(1,+s.textContent+ +q.dataset.q)}const a=e.target.closest('[data-pvadd]');if(a){add(+a.dataset.pvadd,+$('pvq').textContent);pv.close()}});
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a)add(+a.dataset.add);
+  const v=e.target.closest('[data-view]');if(v)view(+v.dataset.view);
+  const c=e.target.closest('[data-chip]');if(c){curSub=c.dataset.chip;list()}
+  const s=e.target.closest('[data-sub]');if(s)pendingSub=s.dataset.sub;
+});
+
+// cart drawer
+let done=false;
+const openCart=o=>{$('drawer').classList.toggle('on',o);$('scrim').classList.toggle('on',o);if(o)done=false,renderCart()};
+$('cartBtn').addEventListener('click',()=>openCart(true));
+$('topCheckout').addEventListener('click',e=>{e.preventDefault();openCart(true)});
+$('closeCart').addEventListener('click',()=>openCart(false));
+$('scrim').addEventListener('click',()=>openCart(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
+const renderCart=()=>{
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&P[k]);
+  const n=ids.reduce((s,k)=>s+cart[k],0);$('count').textContent=n;
+  const sub=ids.reduce((s,k)=>s+cart[k]*P[k].price,0);
+  const ship=sub===0||sub>=99?0:12.95;
+  $('lines').innerHTML=ids.length?ids.map(k=>{const p=P[k];return`<div class="line"><div class="th">${art(p,false)}</div><div><div class="nm">${esc(p.name)}</div><div class="qty"><button data-cq="${k}" data-d="-1" aria-label="Less">−</button><span>${cart[k]}</span><button data-cq="${k}" data-d="1" aria-label="More">+</button></div><button class="rm" data-rm="${k}">Remove</button></div><div class="lp">${money(p.price*cart[k])}</div></div>`}).join(''):`<div class="empty" style="margin-top:16px">Your cart is empty.<br><a href="#sale" style="color:var(--teal)">See what's on sale</a></div>`;
+  $('dfoot').innerHTML=done?`<div class="ok">Thanks! This is a demo store, so no order was placed and no payment was taken.</div>`:ids.length?`<div class="row"><span>Subtotal</span><span>${money(sub)}</span></div><div class="row"><span>Delivery</span><span>${ship?money(ship):'Free'}</span></div>${ship?`<p class="note">Add ${money(99-sub)} more for free delivery.</p>`:''}<div class="row tot"><span>Total</span><span>${money(sub+ship)}</span></div><button class="btn" id="checkout">Checkout</button><p class="note">Demo store: checkout places no real order.</p>`:'';
+};
+$('drawer').addEventListener('click',e=>{
+  const q=e.target.closest('[data-cq]');if(q){const k=q.dataset.cq;cart[k]=Math.max(0,cart[k]+ +q.dataset.d);if(!cart[k])delete cart[k];save();renderCart()}
+  const r=e.target.closest('[data-rm]');if(r){delete cart[r.dataset.rm];save();renderCart()}
+  if(e.target.id==='checkout'){done=true;cart={};save();renderCart()}
+  if(e.target.closest('a'))openCart(false);
+});
+
+// hero scene: dusk backyard with a timber fort
+const hero=()=>{
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const stars=Array.from({length:60},()=>`<circle cx="${rnd()*1440|0}" cy="${rnd()*220|0}" r="${(rnd()*1.4+.4).toFixed(1)}" fill="#EEEEEE" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`).join('');
+  const hills=`<path d="M0 360q180-70 360-30t380-20 360 10 340-40V540H0z" fill="#2c323b"/><path d="M0 410q240-50 520-10t520-20 400 0V540H0z" fill="#323943"/>`;
+  const trees=[60,140,1290,1380].map((x,i)=>`<g transform="translate(${x} ${350+i%2*20})"><rect x="-4" y="40" width="8" height="40" fill="#1b1f26"/><path d="M0 -40l34 60h-20l26 40h-80l26-40h-20z" fill="#1f2a2c"/></g>`).join('');
+  const fx=900,fy=440;
+  const fort=`<g transform="translate(${fx} 0)">
+   <rect x="-8" y="250" width="14" height="${fy-250}" fill="#5a3d28"/><rect x="226" y="250" width="14" height="${fy-250}" fill="#4a3220"/><rect x="60" y="300" width="12" height="${fy-300}" fill="#4a3220"/><rect x="160" y="300" width="12" height="${fy-300}" fill="#4a3220"/>
+   <path d="M-6 380l70-70M240 380l-70-70" stroke="#3d2a1b" stroke-width="8"/>
+   <rect x="-30" y="236" width="292" height="70" fill="#8a5a36"/>${Array.from({length:13},(_,i)=>`<rect x="${-30+i*22.5}" y="236" width="2" height="70" fill="#6b4428"/>`).join('')}
+   <rect x="-30" y="236" width="292" height="8" fill="#a8744a"/>
+   ${Array.from({length:9},(_,i)=>`<rect x="${-30+i*34}" y="${i%2?212:204}" width="26" height="${i%2?32:40}" fill="#9a6640"/><rect x="${-30+i*34}" y="${i%2?212:204}" width="26" height="4" fill="#b98a5a"/>`).join('')}
+   <rect x="80" y="252" width="70" height="54" fill="#222831"/><rect x="84" y="256" width="62" height="50" fill="#f7e27a" opacity=".9"/><path d="M115 256v50M84 280h62" stroke="#6b4428" stroke-width="4"/>
+   <rect x="112" y="120" width="5" height="88" fill="#ccc"/><path d="M117 124h70l-16 18 16 18h-70z" fill="#00ADB5"/><text x="140" y="148" font-family="Playfair Display,serif" font-size="16" fill="#fff">FC</text>
+   <path d="M240 306l90 134" stroke="#D2DE32" stroke-width="16"/><path d="M240 306l90 134" stroke="#c4cf2a" stroke-width="16" stroke-dasharray="2 22"/>
+   ${[0,1,2,3,4,5,6].map(i=>`<rect x="${-26+i*10}" y="${320+i*17}" width="40" height="4" fill="#6b4428"/>`).join('').replace(/^/,'<path d="M-30 310v130M14 310v130" stroke="#5a3d28" stroke-width="5"/>')}
+  </g>`;
+  const fest=(()=>{let d=`<path d="M600 330q150 50 300 -24" stroke="#111" stroke-width="2" fill="none"/>`;for(let i=0;i<12;i++){const t=i/11,x=600+t*300;const y=330+Math.sin(t*Math.PI)*30-24*t-4;d+=`<circle class="bulb" style="animation-delay:${(i%5)*.45}s" cx="${x.toFixed(0)}" cy="${(y+10).toFixed(0)}" r="6" fill="#f7e27a"/><circle cx="${x.toFixed(0)}" cy="${(y+10).toFixed(0)}" r="14" fill="#f7e27a" opacity=".12"/>`}return d})();
+  const yard=`<path d="M0 440h1440v100H0z" fill="#3f6b47"/><path d="M0 440h1440v8H0z" fill="#4f7d55"/>
+   <g transform="translate(600 0)"><path d="M0 470h190l-20-36H30z" fill="#00ADB5"/><path d="M0 470h190v8H0z" fill="#00797f"/><path d="M150 434l30-46" stroke="#00797f" stroke-width="10" stroke-linecap="round"/><path d="M20 478v30M170 478v30" stroke="#ccc" stroke-width="5"/></g>
+   <g transform="translate(860 0)"><path d="M0 330q-90-60-180 0z" fill="#D2DE32"/><path d="M-180 330q22-12 45 0 22-12 45 0 22-12 45 0 22-12 45 0" fill="#b5c02a"/><rect x="-92" y="292" width="4" height="200" fill="#999"/><rect x="-110" y="488" width="40" height="8" fill="#666"/></g>
+   <g transform="translate(260 0)"><path d="M-40 500h80l-8 24h-64z" fill="#5a3d28"/><ellipse cx="0" cy="500" rx="40" ry="7" fill="#3d2a1b"/><path d="M-14 498q4-30 14-38 2 16 10 18 4-10 8-14 6 20-8 34z" fill="#f39c12"/><path d="M-4 498q2-14 8-20 2 10 6 12-2 6-4 8z" fill="#D2DE32"/></g>`;
+  $('heroArt').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222831"/><stop offset="1" stop-color="#3b5a63"/></linearGradient></defs><rect width="1440" height="540" fill="url(#sky)"/>${stars}<circle cx="1220" cy="110" r="44" fill="#EEEEEE"/><circle cx="1238" cy="98" r="44" fill="#2b3640"/>${hills}${trees}${yard}${fort}${fest}`;
+};
+hero();renderCart();route();
+}
+</script>
+</body>
+</html>
