@@ -225,7 +225,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 // Shopify connection. Fill in both to sell real products from Shopify:
 // domain: your-store.myshopify.com  token: Storefront API public access token (Shopify admin > Sales channels > Headless)
 // Leave them empty to show the sample catalog.
-const SHOPIFY={domain:'',token:'',version:'2025-07'};
+const SHOPIFY={domain:'fort-crazypants-j3roaoxm.myshopify.com',token:'a71e2a43a0dec91b8476668de9697b43',version:'2025-07'};
 const LIVE=!!(SHOPIFY.domain&&SHOPIFY.token);
 let CATS=[
  {id:'furniture',name:'Furniture',subs:{'Bedroom':['Beds & Bases','Mattresses','Nightstands'],'Living Room':['Sofas & Couches','Coffee Tables','Massage Chairs'],'Dining & Bar':['Dining Chairs','Bar Stools'],'Office':['Office Desks','Office Chairs']}},
@@ -372,7 +372,7 @@ const card=p=>{const off=p.was?Math.round((1-p.price/p.was)*100):0;return`<artic
 const mega=$('mega');
 $('shopAll').addEventListener('click',()=>{if(innerWidth<=600){location.hash='shop';return}const o=mega.classList.toggle('open');$('shopAll').setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{if(!e.target.closest('#nav'))mega.classList.remove('open')});
-const QL=[['outdoors','Outdoor living',23],['furniture','Furniture',5],['sports-fitness','Sports & fitness',12],['kitchen','Kitchen & dining',34]];
+const QL=LIVE?[['outdoors-leisure','Outdoor living'],['furniture','Furniture'],['sports-fitness','Sports & fitness'],['kitchen-dining','Kitchen & dining']]:[['outdoors','Outdoor living',23],['furniture','Furniture',5],['sports-fitness','Sports & fitness',12],['kitchen','Kitchen & dining',34]];
 const tileArt=(id,demo)=>{if(!LIVE)return art(P[demo]);const c=CATS.find(c=>c.id===id)||{};if(c.img)return`<img src="${esc(c.img)}" alt="" loading="lazy">`;const p=P.find(p=>p.cats.includes(id)&&p.img)||P.find(p=>p.cats.includes(id));return p?pic(p):art({kind:'gift',col:'#00ADB5'})};
 const build=()=>{
   $('cats').innerHTML=[{id:'new-arrivals',name:'New'},...CATS,{id:'sale',name:'Sale'}].map(c=>`<a href="#${esc(c.id)}" data-cat="${esc(c.id)}" class="${c.id==='sale'?'hot':''}">${esc(c.name)}</a>`).join('');
@@ -485,7 +485,7 @@ const load=async()=>{
     const dr=DRAW[n.title.toLowerCase()]||DRAW[(n.productType||'').toLowerCase()]||['gift','#00ADB5'];
     return{id:i,name:n.title,cats:n.collections.nodes.map(x=>x.handle),sub:n.productType||'Other',price:f.price,was:f.was,kind:dr[0],col:dr[1],img:n.featuredImage?n.featuredImage.url:'',desc:n.description||'',created,isNew:n.tags.some(t=>t.toLowerCase()==='new')||Date.now()-created<30*864e5,pop:i,vars};
   });
-  CATS=order.map(o=>{const col=cols.find(x=>x.handle===o.handle)||{};const types=[...new Set(P.filter(p=>p.cats.includes(o.handle)).map(p=>p.sub))];return{id:o.handle,name:o.title,img:col.image?col.image.url:'',subs:{[o.title]:types}}}).filter(x=>P.some(p=>p.cats.includes(x.id)));
+  CATS=order.map(o=>{const col=cols.find(x=>x.handle===o.handle)||{};const types=[...new Set(P.filter(p=>p.cats.includes(o.handle)).map(p=>p.sub))];return{id:o.handle,name:o.title,img:col.image?col.image.url:'',subs:{[o.title]:types}}}).filter(x=>P.some(p=>p.cats.includes(x.id))).filter((x,i,a)=>a.findIndex(y=>y.name.toLowerCase()===x.name.toLowerCase())===i);
   index();
 };
 const checkout=async btn=>{
